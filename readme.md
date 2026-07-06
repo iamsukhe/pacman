@@ -1,0 +1,3 @@
+- python3 -m venv venv
+- source venv/bin/activate
+- pip install -U pygame==2.6.0
