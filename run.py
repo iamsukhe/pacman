@@ -2,12 +2,14 @@
 import pygame
 from pygame.locals import *
 from constants import *
+from pacman import Pacman 
 
 class GameController(object):
     def __init__(self):
         pygame.init()
         self.screen = pygame.display.set_mode(SCREENSIZE, 0, 32)
         self.background = None
+        self.clock = pygame.time.Clock()
 
     def setBackground(self):
         self.background = pygame.surface.Surface(SCREENSIZE).convert()
@@ -15,8 +17,11 @@ class GameController(object):
 
     def startGame(self):
         self.setBackground()
+        self.pacman = Pacman()
 
     def update(self):
+        dt = self.clock.tick(30) / 1000.0
+        self.pacman.update(dt)
         self.checkEvents()
         self.render()
 
@@ -26,6 +31,9 @@ class GameController(object):
                 pygame.quit()
 
     def render(self):
+        if self.background is not None:
+            self.screen.blit(self.background, (0, 0))
+        self.pacman.render(self.screen)
         pygame.display.update()
 
 
